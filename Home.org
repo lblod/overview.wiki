@@ -1,0 +1,30 @@
+#+TITLE: You found it!
+
+You found the overview wiki of the GitHub LBLOD group.  In this wiki you will find notes on various applications, their components, and references to other documentation.
+
+We will figure out how to best extend this as we go along.
+
+* High-level project overview.
+
+  LBLOD stands for geLinkte Besluiten als Linked (Open) Data, which translates to Linked Decisions as Linked (Open) Data.  Open is deliberately between parens as this part is optional.  Some decisions, and some data, is not open to the world, yet the value of processing and sharing them as Linked Data across platforms carries immense value.
+
+  A number of projects have been created starting from the same technical basis.
+
+* Platforms
+
+  There are a few noteworthy platforms you want to be aware of in this organization:
+
+  - app-digitaal-loket :: A suite of mini-applications through which local governments communicate with ABB.  All of these are integrated into one frontend.
+  - app-gelinkt-notuleren :: An application through which local governments can make decisions as Linked (Open) Data.
+  - app-toevla :: Widget for sharing accessibility information in Flanders on a website.  Currently supports musea.
+  - app-centrale-vindplaats :: A set of applications based on Metis, a method for creating subjectpages for the data we collect.
+
+* Technical implementation
+
+  The bulk of the technical implementation bases itself on semantic.works.  This microservices-through-linked-data platform runs on Docker and uses a SPARQL-endpoint as data-storage.  [[https://jsonapi.org][{JSON:API}]] is used to communicate to frontend microservices.
+
+  [[https://semantic.works/][semantic.works]] follows the assumption that each microservice is an actor communicating something about a shared semantic model.  Each microservices communicates about the semantic model only through the database and through the user interface (services don't have a direct connection to each other).  In order to secure the applications, the sparql-endpoint is offered through mu-authorization.
+
+  Other central components to read about, due to their effective use, are mu-cl-resources (a system for easily exposing domain models through {JSON:API}), and the mu-dispatcher (a system to identify the microservice which should act on an event).
+
+  There are some caveats to this implementation.  This construction works well for common applications, but the amount of backend services has evolved as we've continued developing.  Check the respective documentation, or hear around, if you encounter something that looks complex.
